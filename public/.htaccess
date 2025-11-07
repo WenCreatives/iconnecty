@@ -1,0 +1,27 @@
+# iConnect Public .htaccess
+# URL rewriting and public access rules
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Iconnecty/public/
+    
+    # Redirect to index.php if file doesn't exist
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# MIME types
+AddType application/javascript .js
+AddType text/css .css
+
+# Default charset
+AddDefaultCharset UTF-8
+

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iConnect - Share Your World</title>
+    <!-- Use a more recent version of Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+    
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen">
+        <div class="splash-logo">i</div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="nav-logo">iConnect</div>
+        <div class="nav-icons">
+            <i class="fas fa-search nav-icon" id="searchBtn"></i>
+            <i class="fas fa-bell nav-icon" id="notificationBtn">
+                <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+            </i>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Feed Screen (Home) -->
+        <div class="screen active" id="feedScreen">
+            <div class="music-search-bar" style="position: static; margin-bottom: 20px; padding: 0;">
+                <input type="text" id="homeSearchInput" placeholder="Search for a creator..." style="width: 100%;">
+            </div>
+            <div id="homeContentGrid">
+                <h3 class="music-section-title">All Music</h3>
+                <div class="music-grid" id="homeMusicGrid">
+                    <!-- Music grid items will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Music Screen -->
+        <div class="screen" id="musicScreen">
+            <div class="music-search-bar">
+                <input type="text" id="musicSearchInput" placeholder="Search for music...">
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <div class="music-top-earned">
+                <h3 class="music-section-title">Top Earned Songs</h3>
+                <div class="top-earned-list" id="topEarnedList"></div>
+            </div>
+
+            <div class="music-list-container" id="musicList">
+                <h3 class="music-section-title">Upload Content</h3>
+                <button id="createArtistAccountBtn" class="withdraw-btn" style="margin-bottom: 10px;">Upload Music</button>
+                <button id="uploadVideoBtn" class="withdraw-btn" style="margin-bottom: 20px; background-color: var(--secondary-color); color: #000;">Upload Video</button>
+                <h3 class="music-section-title">All Music</h3>
+                 <div id="allMusicListContainer"></div>
+            </div>
+            
+            <div id="artistSignupContainer" style="display: none;">
+                <h3 class="music-section-title">Upload Music</h3>
+                <form class="artist-signup-form" id="artistSignupForm">
+                    <button type="button" id="toggleBackToMusic" class="withdraw-btn">Back</button>
+                    <!-- Artist Name Input Removed as it's taken from the user's profile -->
+                    <label for="musicTitle">Music Title</label>
+                    <input type="text" id="musicTitle" required>
+                    <label for="musicGenre">Music Genre</label>
+                    <input type="text" id="musicGenre" placeholder="e.g. Pop, Jazz, Electronic" required>
+                    <label for="musicCoverImage">Music Cover Image</label>
+                    <input type="file" id="musicCoverImage" accept="image/*" required>
+                    <label for="musicFile">Music File (MP3, WAV)</label>
+                    <input type="file" id="musicFile" accept=".mp3,.wav" required>
+
+                    <div class="toggle-switch-container" style="padding: 10px 0;">
+                        <label for="musicAllowRepostToggle">Allow others to repost this music</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="musicAllowRepostToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">0%</div>
+                    </div>
+                    <button type="submit">Upload Music</button>
+                </form>
+            </div>
+            
+            <div id="videoUploadContainer" style="display: none;">
+                <h3 class="music-section-title">Upload Video</h3>
+                <form class="artist-signup-form" id="videoUploadForm">
+                    <button type="button" id="toggleBackFromVideo" class="withdraw-btn">Back</button>
+                    <label for="videoTitle">Video Title</label>
+                    <input type="text" id="videoTitle" required>
+                    <label for="videoDescription">Video Description</label>
+                    <textarea id="videoDescription" rows="3"></textarea>
+                    <label for="videoFile">Video File</label>
+                    <input type="file" id="videoFile" accept="video/*" required>
+                    
+                    <div class="toggle-switch-container" style="padding: 10px 0;">
+                        <label for="videoPaidToggle">Mark as Paid Content (K2.00)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="videoPaidToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-switch-container" style="padding: 10px 0;">
+                        <label for="videoAllowRepostToggle">Allow others to repost this video</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="videoAllowRepostToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">0%</div>
+                    </div>
+                    <button type="submit">Upload Video</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Profile Screen -->
+        <div class="screen" id="profileScreen">
+            <button class="profile-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+
+            <div id="profileContent">
+                <div class="profile-header">
+                    <label for="profilePicInput" style="cursor: pointer;">
+                        <img src="https://placehold.co/100x100/121212/ffffff?text=User" alt="Profile Picture" class="profile-pic" id="profilePicImg">
+                    </label>
+                    <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                    <h2 id="profileUsername">User Name</h2>
+                    <p id="profileHandle">@username</p>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span id="profilePostsCount">0</span>
+                        <p>Posts</p>
+                    </div>
+                    <div class="stat-item">
+                        <span id="profileFollowersCount">0</span>
+                        <p>Followers</p>
+                    </div>
+                    <div class="stat-item">
+                        <span id="profileFollowingCount">0</span>
+                        <p>Following</p>
+                    </div>
+                </div>
+                
+                <div class="profile-bio">
+                    <p id="profileBioText">This is my bio. I love creating content and sharing it with the world!</p>
+                    <button id="editBioBtn" class="edit-bio-btn"><i class="fas fa-pencil-alt"></i></button>
+                </div>
+                 <div id="editBioContainer">
+                     <textarea id="bioTextarea" rows="4" placeholder="Tell us about yourself..."></textarea>
+                     <button id="saveBioBtn" class="withdraw-btn">Save Bio</button>
+                </div>
+                
+                <div class="profile-wallet">
+                    <div>
+                        <p>Wallet Balance</p>
+                        <div class="wallet-balance" id="profileWalletBalance">K 10.00</div>
+                    </div>
+                    <button class="withdraw-btn" id="withdrawBtn">Withdraw</button>
+                </div>
+                
+                <h3 class="music-section-title" style="margin-top: 20px;">My Uploads</h3>
+                <div class="profile-posts-grid" id="userUploadsGrid"></div>
+            </div>
+
+            <!-- Settings Screens Container -->
+            <div id="settingsContainer">
+                <!-- Main Settings Menu -->
+                <div id="settingsMenu" class="settings-screen">
+                    <div class="settings-header">
+                        <button class="back-btn" id="settingsBackBtn"><i class="fas fa-arrow-left"></i></button>
+                        <h3>Settings</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="settings-section">
+                            <h4>ACCOUNT</h4>
+                            <div class="settings-item" data-action="manage-account">
+                                <div class="item-content">
+                                    <i class="fas fa-user-cog"></i>
+                                    <span>Manage account</span>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h4>CONTENT & ACTIVITY</h4>
+                             <div class="settings-item" data-action="content-prefs">
+                                 <div class="item-content">
+                                    <i class="fas fa-th-large"></i>
+                                    <span>Content preferences</span>
+                                 </div>
+                                 <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                         <div class="settings-section">
+                            <h4>CACHE & CELLULAR DATA</h4>
+                            <div class="settings-item" data-action="clear-cache">
+                                <div class="item-content">
+                                    <i class="fas fa-broom"></i>
+                                    <span>Clear cache</span>
+                                </div>
+                                <span class="item-value" id="cacheValue">0 MB</span>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h4>SUPPORT</h4>
+                            <div class="settings-item" data-action="terms">
+                                <div class="item-content">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>Terms and Conditions</span>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-item" data-action="logout">
+                                <div class="item-content">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Log Out</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Account Screen -->
+                <div id="manageAccountScreen" class="settings-screen">
+                    <div class="settings-header">
+                        <button class="back-btn" data-target="settingsMenu"><i class="fas fa-arrow-left"></i></button>
+                        <h3>Manage account</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="form-group">
+                            <label for="usernameInput">Username</label>
+                            <input type="text" id="usernameInput">
+                        </div>
+                        <button class="save-btn" id="saveUsernameBtn">Save</button>
+                        <hr style="border-color: var(--border-color); margin: 20px 0;">
+
+                        <div class="form-group">
+                            <label for="phoneInput">Phone Number</label>
+                            <input type="tel" id="phoneInput" placeholder="e.g. 09xxxxxxxx" maxlength="10">
+                        </div>
+                        <button class="save-btn" id="savePhoneBtn">Save Phone Number</button>
+                        <hr style="border-color: var(--border-color); margin: 20px 0;">
+                        
+                        <div class="toggle-switch-container">
+                            <label for="commentToggle">Disable comments on your videos</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="commentToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <hr style="border-color: var(--border-color); margin: 30px 0;">
+
+                        <div class="form-group">
+                             <label>Email</label>
+                             <p id="userEmail">user@example.com</p>
+                        </div>
+                        <button class="save-btn delete-btn" id="deleteAccountBtn">Delete Account</button>
+                    </div>
+                </div>
+
+                <!-- Content Preferences Screen -->
+                <div id="contentPrefsScreen" class="settings-screen">
+                    <div class="settings-header">
+                        <button class="back-btn" data-target="settingsMenu"><i class="fas fa-arrow-left"></i></button>
+                        <h3>Content preferences</h3>
+                    </div>
+                    <div class="settings-body">
+                         <input type="text" id="countrySearchInput" class="music-search-bar" placeholder="Search for a country..." style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                         <div id="countryList">
+                            <!-- Countries will be populated by JS -->
+                         </div>
+                    </div>
+                </div>
+                
+                <!-- Terms & Conditions Screen -->
+                <div id="termsScreen" class="settings-screen">
+                    <div class="settings-header">
+                        <button class="back-btn" data-target="settingsMenu"><i class="fas fa-arrow-left"></i></button>
+                        <h3>Terms and Conditions</h3>
+                    </div>
+                    <div class="settings-body" style="font-size: 0.9em; color: #ccc; line-height: 1.6;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 15px;">Community Guidelines</h4>
+                        <p style="margin-bottom: 15px;">Welcome to iConnect! By using our app, you agree to these terms. Please read them carefully.</p>
+                        
+                        <strong style="color: #fff;">1. Respectful Conduct</strong>
+                        <p style="margin-bottom: 10px;">This app won't allow inappropriate language. We expect all users to respect everyone in the community. Harassment, bullying, or hate speech is strictly prohibited.</p>
+                        
+                        <strong style="color: #fff;">2. Content Policy</strong>
+                        <p style="margin-bottom: 10px;">No posting sexual content. This includes videos, images, comments, and profile pictures. Accounts violating this rule will be suspended or permanently banned.</p>
+                        
+                        <strong style="color: #fff;">3. Monetization and Payouts</strong>
+                        <p style="margin-bottom: 10px;">For every paid video or music you get your share of money. Payouts are processed based on the platform's revenue share model, which will be detailed in your artist dashboard.</p>
+                        
+                        <strong style="color: #fff;">4. Comment Moderation</strong>
+                        <p style="margin-bottom: 10px;">No commenting hate speech on the comments section. The system will automatically delete and warn you. Repeated offenses will result in a warning, followed by suspension of commenting privileges or a full account ban.</p>
+                        
+                        <strong style="color: #fff;">5. Copyright and Reposting</strong>
+                        <p style="margin-bottom: 10px;">You are responsible for the content you upload. By default, other users are allowed to repost your content unless you explicitly disable this option during upload. Posting content owned by someone else without permission is a copyright infringement and may result in content removal or account suspension.</p>
+
+
+                        <p style="margin-top: 20px; color: #888;">These terms may be updated from time to time. We will notify you of any significant changes.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Reels Screen -->
+        <div class="screen" id="reelsScreen">
+            <div class="reels-container" id="reelsContainer">
+                <!-- Reels will be dynamically injected here -->
+            </div>
+        </div>
+        
+        <!-- Bucket Screen for Paid Videos -->
+        <div class="screen" id="bucketScreen">
+            <h2 class="screen-title">Paid Videos</h2>
+            <div class="profile-posts-grid" id="bucketGrid">
+                <!-- Paid videos will be injected here -->
+            </div>
+        </div>
+
+
+        <!-- Offline Music Screen -->
+        <div class="screen" id="offlineMusicScreen">
+            <h2 class="screen-title">My Purchased Music</h2>
+            <div class="music-list-container" id="offlineMusicList">
+                <!-- Offline music will be dynamically injected here -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- Comments Modal -->
+    <div class="comments-modal-overlay" id="commentsModal">
+        <div class="comments-modal">
+            <div class="comments-modal-header">
+                <h3>Comments</h3>
+                <button class="comments-modal-close" id="commentsModalClose">&times;</button>
+            </div>
+            <div class="comments-list" id="commentsList">
+                <!-- Comments will be injected here -->
+            </div>
+            <form class="comment-input-form" id="commentInputForm">
+                <div class="tag-suggestions" id="tagSuggestions"></div>
+                <input type="text" class="comment-input" id="commentInput" placeholder="Add a comment..." autocomplete="off">
+                <button type="submit" class="comment-post-btn"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <button class="footer-icon-btn active" data-screen="feedScreen">
+            <i class="fas fa-home"></i>
+        </button>
+        <button class="footer-icon-btn" data-screen="bucketScreen">
+            <i class="fas fa-bucket"></i>
+        </button>
+        <button class="footer-icon-btn" data-screen="offlineMusicScreen">
+            <i class="fas fa-play-circle"></i>
+        </button>
+        <button class="footer-icon-btn" data-screen="reelsScreen">
+            <i class="fas fa-film"></i>
+        </button>
+        <button class="footer-icon-btn" data-screen="musicScreen">
+            <i class="fas fa-music"></i>
+        </button>
+        <button class="footer-icon-btn" data-screen="profileScreen" id="profileBtn">
+            <i class="fas fa-user"></i>
+        </button>
+    </footer>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-header">
+            <input type="text" id="mainSearchInput" class="search-modal-input" placeholder="Search for artists or videos...">
+            <button class="search-modal-close" id="searchModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="searchResults"></div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <div>
+                <button class="notification-clear" id="clearNotificationsBtn">Clear All</button>
+                <button class="notification-close-btn" id="notificationCloseBtn">&times;</button>
+            </div>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+    </div>
+
+    <!-- Artist Profile Modal -->
+    <div class="artist-modal modal-overlay" id="artistModal">
+        <div class="artist-modal-content">
+            <button class="modal-close-btn" id="closeArtistModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="artist-modal-header">
+                <img src="https://placehold.co/100x100/121212/ffffff?text=Artist" alt="Artist Profile" class="profile-pic" id="modalArtistPic">
+                <h2 id="modalArtistName">Artist Name</h2>
+                <p id="modalArtistFollowers">0 followers</p>
+                <button class="follow-btn" id="modalFollowBtn" data-artist-id="">Follow</button>
+            </div>
+            <div class="artist-modal-body">
+                <div class="artist-modal-tabs">
+                    <div class="artist-modal-tab active" data-tab="music">Music</div>
+                    <div class="artist-modal-tab" data-tab="videos">Videos</div>
+                    <div class="artist-modal-tab" data-tab="about">About</div>
+                </div>
+                <div class="artist-modal-tab-content active" id="musicTab">
+                    <div class="music-list-container" id="artistMusicList"></div>
+                </div>
+                <div class="artist-modal-tab-content" id="videosTab">
+                    <div class="profile-posts-grid" id="artistVideosGrid"></div>
+                </div>
+                <div class="artist-modal-tab-content" id="aboutTab">
+                    <p id="artistBio">This artist hasn't added a bio yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal for Login/Sign Up -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-modal-content modal-content">
+            <button class="modal-close-btn" id="authModalClose">&times;</button>
+            <div class="auth-form-container">
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h3>Welcome Back</h3>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <i class="fas fa-eye password-toggle-icon"></i>
+                    </div>
+                    <p class="forgot-password-link">Forgot Password?</p>
+                    <button type="submit">Log In</button>
+                    <p class="auth-toggle-link">
+                        <span>Don't have an account?</span> <span id="showSignup">Sign Up</span>
+                    </p>
+                </form>
+                <!-- Sign Up Form -->
+                <form class="auth-form" id="signupForm">
+                    <h3>Create Account</h3>
+                    <input type="text" id="signupUsername" placeholder="Username" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="tel" id="signupPhone" placeholder="Phone" required maxlength="10" pattern="\d{10}" title="Phone number must be 10 digits">
+                    <div class="password-container">
+                        <input type="password" id="signupPassword" placeholder="Create Password" required>
+                        <i class="fas fa-eye password-toggle-icon"></i>
+                    </div>
+                    <button type="submit">Sign Up</button>
+                     <p class="auth-toggle-link">
+                        <span>Already have an account?</span> <span id="showLogin">Log In</span>
+                    </p>
+                </form>
+                <!-- Forgot Password Form -->
+                <form class="auth-form" id="forgotPasswordForm">
+                    <h3>Reset Password</h3>
+                    <p style="font-size: 0.9em; color: #aaa; text-align: center; margin-bottom: 10px;">Enter the email associated with your account and we'll send a code to reset your password.</p>
+                    <input type="email" id="resetEmail" placeholder="Email Address" required>
+                    <button type="submit">Send Code</button>
+                    <p class="auth-toggle-link">
+                        <span>Back to</span> <span id="showLoginFromForgot">Log In</span>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div class="withdrawal-modal modal-overlay" id="withdrawalModal">
+        <div class="withdrawal-modal-content modal-content">
+            <h3>Withdraw Funds</h3>
+            <form class="withdrawal-form" id="withdrawalForm">
+                <div class="form-group">
+                    <label for="withdrawalAmount">Amount to Withdraw (K)</label>
+                    <input type="number" id="withdrawalAmount" placeholder="e.g., 50.00" min="10" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Payment Method</label>
+                    <div class="payment-options">
+                         <label class="payment-option">
+                            <input type="radio" name="mobile_provider" value="mtn" checked>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/MTN_Logo.svg/1200px-MTN_Logo.svg.png" alt="MTN" class="payment-option-logo" onerror="this.src='https://placehold.co/70x35/ffbf00/000000?text=MTN'">
+                            MTN Mobile Money
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="mobile_provider" value="airtel">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Airtel_logo.svg/1200px-Airtel_logo.svg.png" alt="Airtel" class="payment-option-logo" onerror="this.src='https://placehold.co/70x35/f40000/ffffff?text=Airtel'">
+                            Airtel Money
+                        </label>
+                    </div>
+                </div>
+                 <div class="form-group">
+                    <label for="phoneNumber">Receiving Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="e.g., 0961234567" required>
+                </div>
+                
+                <div class="withdrawal-buttons">
+                    <button type="button" class="withdraw-cancel-btn" id="cancelWithdrawal">Cancel</button>
+                    <button type="submit" class="withdraw-confirm-btn">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="alert-modal-overlay modal-overlay" id="alertModal">
+        <div class="alert-modal">
+            <p id="alertMessage">This is an alert message!</p>
+            <div id="alertButtons">
+                 <button id="alertCloseBtn">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-content" id="reportModalContent">
+            <button class="modal-close-btn" id="reportModalClose">&times;</button>
+            <h3>Report Video</h3>
+            <p style="color: #aaa; font-size: 0.9em; margin-bottom: 15px;">Please provide a reason for reporting this content. Your feedback helps us keep the community safe.</p>
+            <form id="reportForm">
+                <textarea id="reportReason" rows="5" placeholder="e.g., Inappropriate content, spam, harassment..." required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background-color: #222; color: var(--text-color); resize: vertical;"></textarea>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="withdraw-cancel-btn" id="cancelReportBtn">Cancel</button>
+                    <button type="submit" class="withdraw-confirm-btn">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Picture Zoom Modal -->
+    <div class="modal-overlay" id="profilePicModal">
+        <button class="modal-close-btn" id="profilePicModalClose">&times;</button>
+        <img src="" alt="Zoomed Profile Picture" id="zoomedProfilePic">
+    </div>
+
+
+    <!-- Audio Elements -->
+    <audio id="player" src=""></audio>
+    <audio id="notificationSound" src="https://assets.mixkit.co/sfx/preview/mixkit-gaming-lock-2853.mp3"></audio>
+
+   
+</body>
+</html>

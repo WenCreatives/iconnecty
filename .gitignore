@@ -1,0 +1,39 @@
+# Environment configuration
+config/config.php
+.env
+
+# Uploaded files
+uploads/*
+!uploads/.htaccess
+
+# Storage
+storage/logs/*
+!storage/logs/.gitignore
+storage/cache/*
+!storage/cache/.gitignore
+storage/sessions/*
+!storage/sessions/.gitignore
+
+# Composer
+/vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# Backup files
+*.bak
+*.backup
+*.old
+

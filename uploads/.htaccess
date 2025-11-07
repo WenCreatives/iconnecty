@@ -1,0 +1,38 @@
+# iConnect Uploads .htaccess
+# Secure file uploads directory
+
+# Disable PHP execution
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+php_flag engine off
+
+# Allow access to media files
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|mp4|mpeg|mov|avi|mp3|wav|ogg)$">
+    Require all granted
+</FilesMatch>
+
+# Prevent hotlinking (optional - uncomment and adjust domain)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTP_REFERER} !^$
+#     RewriteCond %{HTTP_REFERER} !^https?://(www\.)?yourdomain\.com [NC]
+#     RewriteRule \.(jpg|jpeg|png|gif|mp4|mp3)$ - [F,L]
+# </IfModule>
+
+# Security headers for uploaded content
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Security-Policy "default-src 'none'; media-src 'self'; img-src 'self'"
+</IfModule>
+
+# Caching for media files
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType audio/mpeg "access plus 1 month"
+</IfModule>
+
