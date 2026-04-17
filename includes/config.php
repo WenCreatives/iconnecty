@@ -18,6 +18,14 @@ if (!file_exists($configFile)) {
 require_once $configFile;
 require_once dirname(__DIR__) . '/config/constants.php';
 
+// API endpoints should always return JSON, not PHP warning output.
+if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/api/') !== false) {
+    ini_set('display_errors', '0');
+    if (!ob_get_level()) {
+        ob_start();
+    }
+}
+
 // Start session if not already started (after config is loaded)
 if (session_status() === PHP_SESSION_NONE) {
     session_name(defined('SESSION_NAME') ? SESSION_NAME : 'iconnect_session');
@@ -32,8 +40,26 @@ require_once __DIR__ . '/Auth.php';
 require_once __DIR__ . '/helpers.php';
 
 // Initialize global instances
-$db = Database::getInstance();
-$auth = new Auth();
+try {
+    $db = Database::getInstance();
+    $auth = new Auth();
+} catch (Throwable $e) {
+    $isApiRequest = isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/api/') !== false;
+    $message = APP_DEBUG
+        ? $e->getMessage()
+        : 'Server configuration error. Please verify database setup and credentials.';
+
+    logMessage('Bootstrap error: ' . $e->getMessage(), 'error');
+
+    if ($isApiRequest) {
+        sendJSON([
+            'success' => false,
+            'error' => $message
+        ], HTTP_INTERNAL_SERVER_ERROR);
+    }
+
+    throw $e;
+}
 
 // Set default timezone
 date_default_timezone_set('Africa/Lusaka');

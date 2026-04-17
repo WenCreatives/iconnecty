@@ -3,7 +3,20 @@
  * Handles all AJAX calls to the backend
  */
 
-const API_BASE_URL = window.location.origin + '/Iconnecty/api/v1';
+function resolveApiBaseUrl() {
+    const { origin, pathname, protocol, hostname, port } = window.location;
+    const normalizedPath = pathname.replace(/\/+$/, '');
+    const publicIndex = normalizedPath.toLowerCase().lastIndexOf('/public');
+    const appBasePath = publicIndex >= 0 ? normalizedPath.slice(0, publicIndex) : '';
+
+    // VS Code Live Server serves static files only and cannot execute PHP.
+    const isLiveServerPort = port === '5500' || port === '5501';
+    const backendOrigin = isLiveServerPort ? `${protocol}//${hostname}` : origin;
+
+    return `${backendOrigin}${appBasePath}/api/v1`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 class ApiService {
     /**
